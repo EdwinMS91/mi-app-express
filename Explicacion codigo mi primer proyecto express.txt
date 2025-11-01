@@ -1,0 +1,96 @@
+===================
+MI PROTECTO EXPRESS
+===================
+
+==EXPLICACION CODIGO LINEA POR LINEA==
+
+========================================
+const express = require('express');
+Importa (trae) el framework Express a tu archivo.
+•	require('express') le dice a Node que use la librería que instalaste con npm install express.
+•	express es el nombre del módulo.
+•	const express guarda todo lo que exporta esa librería en una variable para poder usarla.
+Piensa en esto como decir:
+“Tráeme la caja de herramientas llamada Express.”
+==========================================
+
+const app = express();
+Crea una aplicación Express.
+•	Con esta línea estás creando una instancia del servidor.
+•	app será el objeto que usarás para manejar rutas, peticiones, respuestas, etc.
+Es como decir:
+“Crea mi servidor web usando Express.”
+============================================
+
+const PORT = 3000;
+Define el puerto donde tu servidor va a escuchar.
+•	El puerto es como una “puerta de entrada” a tu servidor.
+•	Puedes usar otro número si 3000 está ocupado (por ejemplo, 4000 o 8080).
+Es como decir:
+“Mi servidor atenderá en la puerta 3000.”
+
+=============================================
+
+App.get('/', (req, res) => { ... });
+ Define una ruta (una dirección) para tu servidor.
+•	app.get() significa que responderá a peticiones GET, que son las más comunes cuando visitas una página en el navegador.
+•	'/' es la ruta principal (la página inicial).
+•	(req, res) son los objetos de solicitud y respuesta:
+o	req (request): contiene los datos que el cliente envía.
+o	res (response): sirve para enviar la respuesta al cliente.
+Dentro de esa función tienes:
+res.send('Hola mundo desde Express');
+Envía el texto "Hola mundo desde Express" al navegador cuando alguien entra a la página principal.
+
+Es como decir:
+“Si alguien visita mi sitio (ruta /), muéstrale este mensaje.”
+=============================================================
+
+app.listen(PORT, () => { ... });
+Hace que el servidor se inicie y escuche peticiones en el puerto indicado.
+•	app.listen() activa el servidor.
+•	El primer parámetro es el número de puerto.
+•	La función que sigue se ejecuta cuando el servidor ya está corriendo.
+Dentro de ella tienes:
+console.log(`Servidor corriendo en http://localhost:${PORT}`);
+Muestra en la terminal la dirección donde puedes abrir tu servidor.
+Es como decir:
+“Enciende el servidor y avísame cuando esté listo.”
+
+===============================================================
+
+En resumen
+
+Línea	      
+                          Qué hace
+const express = require('express');	Importa la librería Express
+const app = express();	                Crea tu aplicación (servidor)
+const PORT = 3000;	                Define el puerto donde escuchará
+app.get('/', …)	                        Crea una ruta que responde “Hola mundo…”
+app.listen(PORT, …)	                Inicia el servidor y muestra el mensaje en consola
+
+==============================================================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
